@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICON - International Coalition of New Diplomats</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 1rem 5%;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1e88e5;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #1e88e5;
+        }
+
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1e88e5 0%, #1565c0 50%, #0d47a1 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .logo-container {
+            margin-bottom: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .logo-container img {
+            width: 250px;
+            height: 250px;
+            filter: drop-shadow(0 10px 30px rgba(0,0,0,0.3));
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.95;
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: white;
+            color: #1e88e5;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        .section {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #1e88e5;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #1e88e5, #1565c0);
+            border-radius: 2px;
+        }
+
+        .about-content {
+            text-align: center;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .activity-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 40px rgba(30,136,229,0.2);
+            border-color: #1e88e5;
+        }
+
+        .activity-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .activity-card h3 {
+            color: #1e88e5;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .schedule-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .schedule-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .schedule-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(30,136,229,0.3);
+        }
+
+        .schedule-header {
+            background: linear-gradient(135deg, #1e88e5, #1565c0);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .time-slot {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e0e0e0;
+            transition: background 0.3s;
+        }
+
+        .time-slot:last-child {
+            border-bottom: none;
+        }
+
+        .time-slot:hover {
+            background: #f5f5f5;
+        }
+
+        .time {
+            background: #1e88e5;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            font-weight: bold;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .city {
+            margin-left: 1.5rem;
+            color: #666;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .team-member {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e3f2fd 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .team-member:hover {
+            transform: scale(1.05);
+            border-color: #1e88e5;
+            box-shadow: 0 10px 30px rgba(30,136,229,0.2);
+        }
+
+        .team-member h3 {
+            color: #1e88e5;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-member .title {
+            color: #1565c0;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .team-member .punchline {
+            color: #666;
+            font-style: italic;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .certificates-section {
+            background: #f5f5f5;
+        }
+
+        .cert-content {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .cert-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .cert-info h3 {
+            color: #1e88e5;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .cert-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .cert-placeholder {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border: 3px dashed #1e88e5;
+            border-radius: 15px;
+            padding: 3rem 2rem;
+            text-align: center;
+            color: #1565c0;
+            font-weight: bold;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .highlight-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 40px rgba(30,136,229,0.2);
+        }
+
+        .highlight-placeholder {
+            background: linear-gradient(135deg, #1e88e5, #1565c0);
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .highlight-content {
+            padding: 1.5rem;
+        }
+
+        .highlight-content h3 {
+            color: #1e88e5;
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-date {
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-section {
+            background: linear-gradient(135deg, #1e88e5 0%, #1565c0 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .social-section .section-title {
+            color: white;
+        }
+
+        .social-section .section-title::after {
+            background: white;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .social-icon {
+            width: 70px;
+            height: 70px;
+            background: white;
+            color: #1e88e5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover .social-icon {
+            transform: scale(1.2) rotate(10deg);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .social-label {
+            font-weight: 500;
+        }
+
+        .contact-section {
+            background: #f5f5f5;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(30,136,229,0.2);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            color: #1e88e5;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card a {
+            color: #666;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .contact-card a:hover {
+            color: #1e88e5;
+        }
+
+        footer {
+            background: #0d47a1;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero .tagline {
+                font-size: 1.2rem;
+            }
+
+            .logo-container img {
+                width: 180px;
+                height: 180px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section {
+                padding: 3rem 5%;
+            }
+
+            .time-slot {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .city {
+                margin-left: 0;
+                margin-top: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="nav-logo">ICON</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#updates">Updates</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#activities">Activities</a></li>
+                <li><a href="#schedule">Schedule</a></li>
+                <li><a href="#calendar">Calendar</a></li>
+                <li><a href="#diplostar">Diplostar</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="logo-container">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="250" height="250">
+                    <!-- Sun rays -->
+                    <polygon points="200,50 220,120 180,120" fill="#1e88e5"/>
+                    <polygon points="290,75 270,140 240,110" fill="#1e88e5"/>
+                    <polygon points="350,150 285,160 300,120" fill="#1e88e5"/>
+                    <polygon points="350,250 285,240 300,280" fill="#1e88e5"/>
+                    <polygon points="290,325 270,260 240,290" fill="#1e88e5"/>
+                    <polygon points="200,350 220,280 180,280" fill="#1e88e5"/>
+                    <polygon points="110,325 130,260 160,290" fill="#1e88e5"/>
+                    <polygon points="50,250 115,240 100,280" fill="#1e88e5"/>
+                    <polygon points="50,150 115,160 100,120" fill="#1e88e5"/>
+                    <polygon points="110,75 130,140 160,110" fill="#1e88e5"/>
+                    
+                    <!-- Outer circle with text -->
+                    <circle cx="200" cy="200" r="110" fill="none" stroke="white" stroke-width="20"/>
+                    
+                    <!-- Text on circle (curved) -->
+                    <path id="circlePath" d="M 200,200 m -95,0 a 95,95 0 1,1 190,0 a 95,95 0 1,1 -190,0" fill="none"/>
+                    <text fill="white" font-size="16" font-weight="bold" letter-spacing="3">
+                        <textPath href="#circlePath" startOffset="0%">
+                            International Coalition of New Diplomats
+                        </textPath>
+                    </text>
+                    
+                    <!-- Inner blue circle -->
+                    <circle cx="200" cy="200" r="95" fill="#1e88e5"/>
+                    
+                    <!-- Dove (peace symbol) -->
+                    <path d="M 180,140 Q 185,135 190,140 L 195,145 Q 200,150 205,145 L 210,140 Q 215,135 220,140 L 225,150 Q 220,155 215,150 L 210,155 L 200,165 L 190,155 L 185,150 Q 180,155 175,150 Z" fill="white" stroke="white" stroke-width="2"/>
+                    <circle cx="188" cy="145" r="1.5" fill="#1e88e5"/>
+                    <!-- Olive branch -->
+                    <path d="M 225,150 Q 235,145 240,150 L 242,148 L 245,150 L 247,148 L 250,150" fill="none" stroke="white" stroke-width="2"/>
+                    
+                    <!-- Handshake -->
+                    <rect x="140" y="185" width="35" height="30" fill="none" stroke="white" stroke-width="3" rx="3"/>
+                    <rect x="225" y="185" width="35" height="30" fill="none" stroke="white" stroke-width="3" rx="3"/>
+                    <path d="M 175,200 Q 200,190 225,200" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="185" cy="200" r="4" fill="white"/>
+                    <circle cx="195" cy="195" r="4" fill="white"/>
+                    <circle cx="205" cy="195" r="4" fill="white"/>
+                    <circle cx="215" cy="200" r="4" fill="white"/>
+                    
+                    <!-- Olive branches at bottom -->
+                    <path d="M 160,235 Q 165,240 170,235 Q 175,240 180,235 Q 185,240 190,235" fill="none" stroke="white" stroke-width="2.5"/>
+                    <path d="M 210,235 Q 215,240 220,235 Q 225,240 230,235 Q 235,240 240,235" fill="none" stroke="white" stroke-width="2.5"/>
+                    <ellipse cx="165" cy="233" rx="3" ry="4" fill="white"/>
+                    <ellipse cx="175" cy="233" rx="3" ry="4" fill="white"/>
+                    <ellipse cx="185" cy="233" rx="3" ry="4" fill="white"/>
+                    <ellipse cx="215" cy="233" rx="3" ry="4" fill="white"/>
+                    <ellipse cx="225" cy="233" rx="3" ry="4" fill="white"/>
+                    <ellipse cx="235" cy="233" rx="3" ry="4" fill="white"/>
+                    
+                    <!-- ICON text at bottom -->
+                    <text x="200" y="270" font-size="32" font-weight="bold" fill="white" text-anchor="middle">ICON</text>
+                </svg>
+            </div>
+            <h1>International Coalition of New Diplomats</h1>
+            <p class="tagline">🇺🇳 Where Young Diplomats Express Their Voice</p>
+            <p class="subtitle">Debates • Round Tables • Free Talks • Global Connections</p>
+            <a href="#contact" class="cta-button">Join the Movement</a>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <h2 class="section-title">Welcome to ICON</h2>
+        <div class="about-content">
+            <p>The International Coalition of New Diplomats (ICON) is a vibrant community of young minds passionate about global affairs, diplomacy, and meaningful dialogue. We believe that every voice matters in shaping our world's future.</p>
+            <br>
+            <p>Through engaging debates, insightful round table discussions, and open free talks, we create a platform where young diplomats can explore international relations, develop critical thinking skills, and build lasting connections across borders.</p>
+        </div>
+    </section>
+
+    <section id="updates" class="section" style="background: #fff3e0;">
+        <h2 class="section-title">Latest Updates</h2>
+        <p style="text-align: center; color: #666; margin-bottom: 2rem; font-size: 1.1rem;">Stay informed about ICON's latest news and announcements</p>
+        <div class="activities-grid">
+            <div class="activity-card" style="border-left: 5px solid #ffa726;">
+                <div style="color: #ff9800; font-weight: bold; margin-bottom: 0.5rem;">📅 Coming Soon</div>
+                <h3 style="color: #f57c00;">Next Session Announcement</h3>
+                <p>Details about our upcoming debate session will be posted here. Stay tuned for the topic and special guests!</p>
+            </div>
+            <div class="activity-card" style="border-left: 5px solid #66bb6a;">
+                <div style="color: #4caf50; font-weight: bold; margin-bottom: 0.5rem;">✨ New</div>
+                <h3 style="color: #388e3c;">Welcome New Members</h3>
+                <p>We're excited to welcome our newest diplomats to the ICON community. Check back for member spotlights!</p>
+            </div>
+            <div class="activity-card" style="border-left: 5px solid #42a5f5;">
+                <div style="color: #2196f3; font-weight: bold; margin-bottom: 0.5rem;">🎉 Update</div>
+                <h3 style="color: #1976d2;">Community Growth</h3>
+                <p>ICON continues to expand globally! Updates on new regions and partnerships coming soon.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="activities" class="section" style="background: #f5f5f5;">
+        <h2 class="section-title">What We Do</h2>
+        <div class="activities-grid">
+            <div class="activity-card">
+                <div class="activity-icon">🎤</div>
+                <h3>Debates</h3>
+                <p>Engage in structured debates on pressing global issues. Sharpen your argumentation skills and learn to see multiple perspectives on complex international topics.</p>
+            </div>
+            <div class="activity-card">
+                <div class="activity-icon">🤝</div>
+                <h3>Round Table Discussions</h3>
+                <p>Participate in collaborative discussions where every voice is heard. Explore nuanced topics in diplomacy, policy, and global relations in an inclusive environment.</p>
+            </div>
+            <div class="activity-card">
+                <div class="activity-icon">💭</div>
+                <h3>Free Talks</h3>
+                <p>Share your ideas in an open forum. From current events to future possibilities, express your thoughts freely and learn from peers worldwide.</p>
+            </div>
+            <div class="activity-card">
+                <div class="activity-icon">🌍</div>
+                <h3>Global Networking</h3>
+                <p>Connect with like-minded young diplomats from around the world. Build friendships, exchange cultures, and create a network that spans continents.</p>
+            </div>
+            <div class="activity-card">
+                <div class="activity-icon">📚</div>
+                <h3>Skill Development</h3>
+                <p>Develop essential diplomatic skills including public speaking, negotiation, critical analysis, and cross-cultural communication through hands-on experience.</p>
+            </div>
+            <div class="activity-card">
+                <div class="activity-icon">🎯</div>
+                <h3>Leadership Opportunities</h3>
+                <p>Take on leadership roles, organize events, and lead discussions. Grow as a future diplomat while making a real impact in our community.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="rules" class="section" style="background: linear-gradient(135deg, #e1bee7 0%, #ce93d8 100%);">
+        <h2 class="section-title" style="color: #7b1fa2;">Rules of Participation</h2>
+        <p style="text-align: center; color: #4a148c; margin-bottom: 2rem; font-size: 1.1rem; font-weight: 500;">Guidelines for Online Conversations</p>
+        <div style="max-width: 800px; margin: 0 auto; background: white; padding: 2.5rem; border-radius: 20px; box-shadow: 0 10px 40px rgba(123,31,162,0.2);">
+            <div style="display: grid; gap: 1.5rem;">
+                <div style="display: flex; align-items: start; gap: 1rem; padding: 1rem; background: #f3e5f5; border-radius: 10px; border-left: 4px solid #7b1fa2;">
+                    <div style="font-size: 2rem; min-width: 40px;">🎤</div>
+                    <div>
+                        <h3 style="color: #7b1fa2; margin-bottom: 0.5rem;">Microphone Etiquette</h3>
+                        <p style="color: #555;">Turn on microphone only with permission</p>
+                    </div>
+                </div>
+                
+                <div style="display: flex; align-items: start; gap: 1rem; padding: 1rem; background: #f3e5f5; border-radius: 10px; border-left: 4px solid #7b1fa2;">
+                    <div style="font-size: 2rem; min-width: 40px;">🤝</div>
+                    <div>
+                        <h3 style="color: #7b1fa2; margin-bottom: 0.5rem;">Respect Others</h3>
+                        <p style="color: #555;">Don't interrupt each other - wait for your turn to speak</p>
+                    </div>
+                </div>
+                
+                <div style="display: flex; align-items: start; gap: 1rem; padding: 1rem; background: #f3e5f5; border-radius: 10px; border-left: 4px solid #7b1fa2;">
+                    <div style="font-size: 2rem; min-width: 40px;">💬</div>
+                    <div>
+                        <h3 style="color: #7b1fa2; margin-bottom: 0.5rem;">Professional Language</h3>
+                        <p style="color: #555;">Don't use dirty and degrading words - maintain diplomatic decorum</p>
+                    </div>
+                </div>
+                
+                <div style="display: flex; align-items: start; gap: 1rem; padding: 1rem; background: #f3e5f5; border-radius: 10px; border-left: 4px solid #7b1fa2;">
+                    <div style="font-size: 2rem; min-width: 40px;">⏰</div>
+                    <div>
+                        <h3 style="color: #7b1fa2; margin-bottom: 0.5rem;">Punctuality</h3>
+                        <p style="color: #555;">Login 10 minutes before the conference starts</p>
+                    </div>
+                </div>
+                
+                <div style="display: flex; align-items: start; gap: 1rem; padding: 1rem; background: #f3e5f5; border-radius: 10px; border-left: 4px solid #7b1fa2;">
+                    <div style="font-size: 2rem; min-width: 40px;">🌍</div>
+                    <div>
+                        <h3 style="color: #7b1fa2; margin-bottom: 0.5rem;">Proper Identification</h3>
+                        <p style="color: #555;">Be sure to sign yourself as "your name + the country you are representing"</p>
+                    </div>
+                </div>
+                
+                <div style="display: flex; align-items: start; gap: 1rem; padding: 1rem; background: #f3e5f5; border-radius: 10px; border-left: 4px solid #7b1fa2;">
+                    <div style="font-size: 2rem; min-width: 40px;">🎯</div>
+                    <div>
+                        <h3 style="color: #7b1fa2; margin-bottom: 0.5rem;">Stay Engaged</h3>
+                        <p style="color: #555;">Don't get distracted during the conference - try to be active and participate</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="schedule" class="section">
+        <h2 class="section-title">Meeting Schedule</h2>
+        <p style="text-align: center; color: #666; margin-bottom: 2rem; font-size: 1.1rem;">Find your local time and join our weekly sessions!</p>
+        <div class="schedule-container">
+            <div class="schedule-card">
+                <div class="schedule-header">SUNDAY'S SESSION</div>
+                <div class="time-slot">
+                    <div class="time">02:00 PM</div>
+                    <div class="city">KINGSTON</div>
+                </div>
+                <div class="time-slot">
+                    <div class="time">03:00 PM</div>
+                    <div class="city">WASHINGTON</div>
+                </div>
+                <div class="time-slot">
+                    <div class="time">08:00 PM</div>
+                    <div class="city">LONDON</div>
+                </div>
+                <div class="time-slot">
+                    <div class="time">08:00 PM</div>
+                    <div class="city">ABUJA</div>
+                </div>
+                <div class="time-slot">
+                    <div class="time">09:00 PM</div>
+                    <div class="city">BERLIN</div>
+                </div>
+                <div class="time-slot">
+                    <div class="time">10:00 PM</div>
+                    <div class="city">ANKARA</div>
+                </div>
+                <div class="time-slot">
+                    <div class="time">10:00 PM</div>
+                    <div class="city">CAIRO</div>
+                </div>
+                <div class="time-slot">
+                    <div class="time">11:00 PM</div>
+                    <div class="city">EREVAN</div>
+                </div>
+                <div class="time-slot">
+                    <div class="time">12:00 AM</div>
+                    <div class="city">ALMATY</div>
+                </div>
+                <div class="time-slot">
+                    <div class="time">02:00 AM</div>
+                    <div class="city">JAKARTA</div>
+                </div>
+                <div class="time-slot">
+                    <div class="time">03:00 AM</div>
+                    <div class="city">MANILA</div>
+                </div>
+            </div>
+
+            <div class="schedule-card">
+                <div class="schedule-header">SATURDAY'S SESSION</div>
+                <div class="time-slot">
+                    <div class="time">02:00 PM</div>
+                    <div class="city">KINGSTON</div>
+                </div>
+                <div class="time-slot">
+                    <div class="time">03:00 PM</div>
+                    <div class="city">WASHINGTON</div>
+                </div>
+                <div class="time-slot">
+                    <div class="time">08:00 PM</div>
+                    <div class="city">LONDON</div>
+                </div>
+                <div class="time-slot">
+                    <div class="time">08:00 PM</div>
+                    <div class="city">ABUJA</div>
+                </div>
+                <div class="time-slot">
+                    <div class="time">09:00 PM</div>
+                    <div class="city">BERLIN</div>
+                </div>
+                <div class="time-slot">
+                    <div class="time">10:00 PM</div>
+                    <div class="city">ANKARA</div>
+                </div>
+                <div class="time-slot">
+                    <div class="time">10:00 PM</div>
+                    <div class="city">CAIRO</div>
+                </div>
+                <div class="time-slot">
+                    <div class="time">11:00 PM</div>
+                    <div class="city">EREVAN</div>
+                </div>
+                <div class="time-slot">
+                    <div class="time">12:00 AM</div>
+                    <div class="city">ALMATY</div>
+                </div>
+                <div class="time-slot">
+                    <div class="time">02:00 AM</div>
+                    <div class="city">JAKARTA</div>
+                </div>
+                <div class="time-slot">
+                    <div class="time">03:00 AM</div>
+                    <div class="city">MANILA</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="calendar" class="section">
+        <h2 class="section-title">ICON Activities Calendar</h2>
+        <p style="text-align: center; color: #666; margin-bottom: 2rem; font-size: 1.1rem;">Upcoming events, debates, and special sessions</p>
+        <div class="highlights-grid">
+            <div class="highlight-card">
+                <div class="highlight-placeholder" style="background: linear-gradient(135deg, #ffa726, #ff9800);">📅</div>
+                <div class="highlight-content">
+                    <h3>Monthly Debate Challenge</h3>
+                    <p class="highlight-date">Recurring Event</p>
+                    <p>Join our monthly themed debates on pressing global issues. Topics announced one week in advance.</p>
+                </div>
+            </div>
+            <div class="highlight-card">
+                <div class="highlight-placeholder" style="background: linear-gradient(135deg, #66bb6a, #4caf50);">🎤</div>
+                <div class="highlight-content">
+                    <h3>Round Table Discussions</h3>
+                    <p class="highlight-date">Weekly</p>
+                    <p>Open discussions every Saturday and Sunday. See schedule section for your local time.</p>
+                </div>
+            </div>
+            <div class="highlight-card">
+                <div class="highlight-placeholder" style="background: linear-gradient(135deg, #42a5f5, #2196f3);">🌟</div>
+                <div class="highlight-content">
+                    <h3>Special Guest Sessions</h3>
+                    <p class="highlight-date">Announced Monthly</p>
+                    <p>Exclusive sessions with diplomats, policymakers, and international relations experts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="diplostar" class="section" style="background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);">
+        <h2 class="section-title" style="color: #f57c00;">Meet Diplostar! ⭐</h2>
+        <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+            <div style="margin-bottom: 2rem;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" style="width: 250px; height: 250px; filter: drop-shadow(0 10px 30px rgba(0,0,0,0.2));">
+                    <!-- Background sun body -->
+                    <circle cx="200" cy="200" r="80" fill="#ffa726"/>
+                    <!-- Sun rays -->
+                    <polygon points="200,80 210,120 190,120" fill="#ffa726" stroke="#3e2723" stroke-width="4"/>
+                    <polygon points="265,105 245,140 230,125" fill="#ffa726" stroke="#3e2723" stroke-width="4"/>
+                    <polygon points="295,170 260,175 265,150" fill="#ffa726" stroke="#3e2723" stroke-width="4"/>
+                    <polygon points="295,230 260,225 265,250" fill="#ffa726" stroke="#3e2723" stroke-width="4"/>
+                    <polygon points="265,295 245,260 230,275" fill="#ffa726" stroke="#3e2723" stroke-width="4"/>
+                    <polygon points="200,320 210,280 190,280" fill="#ffa726" stroke="#3e2723" stroke-width="4"/>
+                    <polygon points="135,295 155,260 170,275" fill="#ffa726" stroke="#3e2723" stroke-width="4"/>
+                    <polygon points="105,230 140,225 135,250" fill="#ffa726" stroke="#3e2723" stroke-width="4"/>
+                    <polygon points="105,170 140,175 135,150" fill="#ffa726" stroke="#3e2723" stroke-width="4"/>
+                    <polygon points="135,105 155,140 170,125" fill="#ffa726" stroke="#3e2723" stroke-width="4"/>
+                    
+                    <!-- Face -->
+                    <ellipse cx="180" cy="180" rx="15" ry="18" fill="white" stroke="#3e2723" stroke-width="3"/>
+                    <ellipse cx="220" cy="180" rx="15" ry="18" fill="white" stroke="#3e2723" stroke-width="3"/>
+                    <circle cx="180" cy="182" r="8" fill="#3e2723"/>
+                    <circle cx="220" cy="182" r="8" fill="#3e2723"/>
+                    <path d="M 170,160 Q 180,155 190,160" fill="none" stroke="#3e2723" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M 210,160 Q 220,155 230,160" fill="none" stroke="#3e2723" stroke-width="3" stroke-linecap="round"/>
+                    <ellipse cx="200" cy="200" rx="8" ry="10" fill="#ff9800" stroke="#3e2723" stroke-width="3"/>
+                    
+                    <!-- Arms -->
+                    <ellipse cx="150" cy="220" rx="18" ry="25" fill="#ffa726" stroke="#3e2723" stroke-width="3"/>
+                    <ellipse cx="250" cy="220" rx="18" ry="25" fill="#ffa726" stroke="#3e2723" stroke-width="3"/>
+                    
+                    <!-- ICON logo on body -->
+                    <circle cx="200" cy="240" r="35" fill="white" stroke="#3e2723" stroke-width="3"/>
+                    <circle cx="200" cy="240" r="30" fill="#1e88e5"/>
+                    <path d="M 190,230 L 210,230" stroke="white" stroke-width="3"/>
+                    <circle cx="195" cy="240" r="3" fill="white"/>
+                    <circle cx="205" cy="240" r="3" fill="white"/>
+                    <path d="M 190,250 Q 200,245 210,250" fill="none" stroke="white" stroke-width="2"/>
+                    
+                    <!-- Legs -->
+                    <ellipse cx="180" cy="300" rx="20" ry="15" fill="#ff9800" stroke="#3e2723" stroke-width="3"/>
+                    <ellipse cx="220" cy="300" rx="20" ry="15" fill="#ff9800" stroke="#3e2723" stroke-width="3"/>
+                </svg>
+            </div>
+            <h3 style="color: #f57c00; font-size: 2rem; margin-bottom: 1rem;">Your Friendly Diplomatic Companion!</h3>
+            <p style="color: #666; font-size: 1.2rem; line-height: 1.8;">
+                Diplostar is ICON's official mascot - a bright, cheerful guide who represents the warmth, energy, and unity of our diplomatic community. Just like the sun brings light to the world, Diplostar reminds us that young diplomats illuminate paths to peace and understanding!
+            </p>
+            <div style="margin-top: 2rem; padding: 1.5rem; background: white; border-radius: 15px; border: 3px dashed #ffa726;">
+                <p style="color: #f57c00; font-weight: bold; font-size: 1.1rem;">💫 Diplostar says: "Every voice matters, every opinion counts, and every young diplomat can make a difference!"</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="team" class="section" style="background: #f5f5f5;">
+        <h2 class="section-title">Meet Team ICON</h2>
+        <p style="text-align: center; color: #666; margin-bottom: 2rem; font-size: 1.1rem;">The exclusive members leading our diplomatic community</p>
+        <div class="team-grid">
+            <div class="team-member">
+                <h3>Bekzod Nazhmidinov</h3>
+                <div class="title">General Secretary & Founder</div>
+                <p class="punchline">"Shaping policies, defining legacies"</p>
+            </div>
+            <div class="team-member">
+                <h3>Tuwana Allen</h3>
+                <div class="title">Deputy Secretary</div>
+                <p class="punchline">"Connecting people through diplomacy"</p>
+            </div>
+            <div class="team-member">
+                <h3>Sofia Adesanya</h3>
+                <div class="title">Deputy Secretary</div>
+                <p class="punchline">"Turning curiosity into global impact"</p>
+            </div>
+            <div class="team-member">
+                <h3>Jeammie Taonga Chakulya</h3>
+                <div class="title">Undersecretary</div>
+                <p class="punchline">"Organizing excellence, inspiring change"</p>
+            </div>
+            <div class="team-member">
+                <h3>Nadra Aliya</h3>
+                <p class="punchline">"Powered by optimism and mild panic"</p>
+            </div>
+            <div class="team-member">
+                <h3>Mehroz Ansar</h3>
+                <p class="punchline">"Give me a mic and an ICON session I'll change the storyline and resolution"</p>
+            </div>
+            <div class="team-member">
+                <h3>Flynn Smith</h3>
+                <p class="punchline">"Students today, diplomats tomorrow"</p>
+            </div>
+            <div class="team-member">
+                <h3>Haithami Hamad Khamis</h3>
+                <p class="punchline">"Fostering global collaboration and innovative diplomacy"</p>
+            </div>
+            <div class="team-member">
+                <h3>Catim Josi</h3>
+                <p class="punchline">"Be the light that gives hope in the dark work of war"</p>
+            </div>
+            <div class="team-member">
+                <h3>Ali EH</h3>
+                <p class="punchline">"Passionate about global understanding"</p>
+            </div>
+            <div class="team-member">
+                <h3>Jared Cole</h3>
+                <p class="punchline">"Building bridges, breaking barriers"</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section certificates-section">
+        <h2 class="section-title">Certificates & Recognition</h2>
+        <div class="cert-content">
+            <div class="cert-info">
+                <h3>🏆 Earn Your Diplomatic Certificate</h3>
+                <p style="color: #666; line-height: 1.8; margin-bottom: 1.5rem;">Active participation in ICON sessions is recognized with official certificates. Engage in debates, contribute to discussions, and demonstrate your commitment to diplomacy to earn your certificate of achievement.</p>
+            </div>
+            
+            <h3 style="color: #1e88e5; margin: 3rem 0 1.5rem 0; font-size: 2rem;">📊 How Points are Calculated</h3>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
+                <div style="background: linear-gradient(135deg, #4caf50, #66bb6a); padding: 2rem; border-radius: 15px; color: white; text-align: center; box-shadow: 0 5px 20px rgba(76,175,80,0.3);">
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">🏆</div>
+                    <div style="font-size: 2.5rem; font-weight: bold; margin-bottom: 0.5rem;">15</div>
+                    <div style="font-size: 1.1rem;">Points for winning the vote</div>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, #2196f3, #42a5f5); padding: 2rem; border-radius: 15px; color: white; text-align: center; box-shadow: 0 5px 20px rgba(33,150,243,0.3);">
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎤</div>
+                    <div style="font-size: 2.5rem; font-weight: bold; margin-bottom: 0.5rem;">10</div>
+                    <div style="font-size: 1.1rem;">Points for participating in the conference</div>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, #ff9800, #ffa726); padding: 2rem; border-radius: 15px; color: white; text-align: center; box-shadow: 0 5px 20px rgba(255,152,0,0.3);">
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">💪</div>
+                    <div style="font-size: 2.5rem; font-weight: bold; margin-bottom: 0.5rem;">5</div>
+                    <div style="font-size: 1.1rem;">Points in case of losing the vote</div>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, #9c27b0, #ba68c8); padding: 2rem; border-radius: 15px; color: white; text-align: center; box-shadow: 0 5px 20px rgba(156,39,176,0.3);">
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">💬</div>
+                    <div style="font-size: 2.5rem; font-weight: bold; margin-bottom: 0.5rem;">5</div>
+                    <div style="font-size: 1.1rem;">Bonus points for active participation in chat</div>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, #f44336, #ef5350); padding: 2rem; border-radius: 15px; color: white; text-align: center; box-shadow: 0 5px 20px rgba(244,67,54,0.3); grid-column: span 1;">
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">🌟</div>
+                    <div style="font-size: 2.5rem; font-weight: bold; margin-bottom: 0.5rem;">20</div>
+                    <div style="font-size: 1.1rem;">Points for participating in Huge Conferences (MUN, MDP, MEU)</div>
+                </div>
+            </div>
+            
+            <h3 style="color: #1e88e5; margin-bottom: 1rem;">Certificate Gallery</h3>
+            <div class="cert-gallery">
+                <div class="cert-placeholder">📜 Certificate Design 1<br><small style="opacity: 0.7;">Coming Soon</small></div>
+                <div class="cert-placeholder">📜 Certificate Design 2<br><small style="opacity: 0.7;">Coming Soon</small></div>
+                <div class="cert-placeholder">📜 Certificate Design 3<br><small style="opacity: 0.7;">Coming Soon</small></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: #f5f5f5;">
+        <h2 class="section-title">Past Events & Highlights</h2>
+        <div class="highlights-grid">
+            <div class="highlight-card">
+                <div class="highlight-placeholder">🎤</div>
+                <div class="highlight-content">
+                    <h3>Inaugural Debate Session</h3>
+                    <p class="highlight-date">Coming Soon</p>
+                    <p>Our first major debate brought together young diplomats from 15 countries to discuss global climate policy.</p>
+                </div>
+            </div>
+            <div class="highlight-card">
+                <div class="highlight-placeholder">🌍</div>
+                <div class="highlight-content">
+                    <h3>Global Round Table</h3>
+                    <p class="highlight-date">Coming Soon</p>
+                    <p>An engaging discussion on international cooperation and the role of youth in shaping foreign policy.</p>
+                </div>
+            </div>
+            <div class="highlight-card">
+                <div class="highlight-placeholder">🤝</div>
+                <div class="highlight-content">
+                    <h3>Cross-Cultural Exchange</h3>
+                    <p class="highlight-date">Coming Soon</p>
+                    <p>Members shared perspectives on diplomacy from their unique cultural backgrounds, fostering mutual understanding.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section social-section">
+        <h2 class="section-title">Connect With Us</h2>
+        <p style="font-size: 1.1rem; margin-bottom: 2rem;">Follow our journey and stay updated on events, discussions, and opportunities</p>
+        <div class="social-links">
+            <a href="https://www.instagram.com/icon_org?igsh=OHFldXgxcTFvMXho" target="_blank" class="social-link">
+                <div class="social-icon">📷</div>
+                <span class="social-label">Instagram</span>
+            </a>
+            <a href="https://t.me/+NDRP44RXnZVjY2My" target="_blank" class="social-link">
+                <div class="social-icon">✈️</div>
+                <span class="social-label">Telegram</span>
+            </a>
+            <a href="https://chat.whatsapp.com/DJmXGiN5y8o7uXVGFxtCk6" target="_blank" class="social-link">
+                <div class="social-icon">💬</div>
+                <span class="social-label">WhatsApp</span>
+            </a>
+        </div>
+    </section>
+
+    <section id="contact" class="section contact-section">
+        <h2 class="section-title">Get in Touch</h2>
+        <p style="text-align: center; color: #666; font-size: 1.1rem; margin-bottom: 2rem;">Ready to join ICON? Reach out to us through any of these channels</p>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-icon">📧</div>
+                <h3>Email</h3>
+                <a href="mailto:youngdiplomats.icon@gmail.com">youngdiplomats.icon@gmail.com</a>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">💬</div>
+                <h3>WhatsApp</h3>
+                <a href="https://wa.me/77052013316" target="_blank">+7 705 201 3316</a>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">📞</div>
+                <h3>Phone</h3>
+                <a href="tel:+260773841143">+260 773 841 143</a>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 3rem;">
+            <p style="font-size: 1.2rem; color: #666; margin-bottom: 1rem;">Express your opinion. Shape the future. Make your voice heard.</p>
+            <a href="mailto:youngdiplomats.icon@gmail.com" class="cta-button" style="background: linear-gradient(135deg, #1e88e5, #1565c0); color: white;">Join ICON Today</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 International Coalition of New Diplomats (ICON). All rights reserved.</p>
+        <p style="margin-top: 0.5rem; opacity: 0.8;">Empowering Young Diplomats Worldwide 🌍</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">@DIPSCHOOL_MAKETHEWORLD</p>
+    </footer>
+</body>
+</html>
